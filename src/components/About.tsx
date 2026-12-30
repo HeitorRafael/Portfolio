@@ -1,117 +1,69 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ExternalLink, Download } from 'lucide-react';
+import { operationKpis } from '../data/portfolio';
 
-interface AboutProps {
-  translations: {
-    about: {
-      title: string;
-      description: string;
-      linkedinButton: string;
-      resumeTitle: string;
-      downloadButton: string;
-    };
-  };
-}
-
-const About: React.FC<AboutProps> = ({ translations }) => {
-  const openLinkedIn = () => {
-    window.open('https://www.linkedin.com/in/heitor-rafael-bezerra-delfino-129760187/', '_blank');
-  };
-
-  const downloadResume = () => {
-    window.open('https://docs.google.com/document/d/1U3WFXHh_5VCA0fdnt-1UicoTlmGZ3PuqWxRnmH4M98k/edit?usp=sharing', '_blank');
-  };
-
+export default function About() {
   return (
-    <section id="about" className="py-20 bg-white dark:bg-gray-800">
-      <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          {/* Who am I Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="grid md:grid-cols-2 gap-12 items-center mb-20"
-          >
-            <div>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
-                {translations.about.title}
-              </h2>
-              
-              <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
-                {translations.about.description}
-              </p>
+    <section className="block" id="operacao" aria-labelledby="operacao-title">
+      <div className="wrap">
+        <div className="section-head reveal">
+          <span className="section-num">[01]</span>
+          <h2 id="operacao-title">
+            Painel de <em>operação</em>
+          </h2>
+        </div>
+        <p className="section-intro reveal">
+          Gestão, para mim, começa em número real e contexto honesto. Estes são os números da
+          operação em que trabalho hoje — rotulados pelo que são, sem transformar tamanho de
+          operação em feito pessoal.
+        </p>
 
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={openLinkedIn}
-                className="btn-primary flex items-center space-x-2"
-              >
-                <ExternalLink className="w-5 h-5" />
-                <span>{translations.about.linkedinButton}</span>
-              </motion.button>
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="relative"
-            >
-              <img
-                src="/src/assets/images/about-photo.jpg" // Adicione uma foto sua aqui
-                alt="Heitor Rafael"
-                className="w-full max-w-md mx-auto rounded-2xl shadow-2xl"
-                onError={(e) => {
-                  // Fallback quando a imagem não existir
-                  (e.target as HTMLImageElement).src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0iI2YzZjRmNiIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM5Y2EzYWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5TdWEgRm90byBBcXVpPC90ZXh0Pgo8L3N2Zz4=';
-                }}
-              />
-              
-              {/* Decorative elements */}
-              <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full opacity-20 animate-pulse"></div>
-              <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-gradient-to-r from-purple-500 to-pink-600 rounded-full opacity-20 animate-pulse delay-1000"></div>
-            </motion.div>
-          </motion.div>
-
-          {/* Resume Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center"
-          >
-            <h3 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
-              {translations.about.resumeTitle}
-            </h3>
-            
-            <div className="bg-gray-50 dark:bg-gray-700 rounded-2xl p-8 max-w-4xl mx-auto">
-              <div className="mb-8">
-                <iframe
-                  src="https://docs.google.com/document/d/1U3WFXHh_5VCA0fdnt-1UicoTlmGZ3PuqWxRnmH4M98k/preview"
-                  className="w-full h-96 rounded-lg border-0"
-                  title="Currículo"
-                />
+        <div className="dash reveal" role="group" aria-label="Indicadores reais da operação">
+          <div className="dash-bar">
+            <span>
+              <strong>GenPac</strong> — ERP / PDV
+            </span>
+            <span>desde mar/2026</span>
+            <span>Praia Grande · SP</span>
+          </div>
+          <div className="kpi-grid">
+            {operationKpis.map((kpi) => (
+              <div className="kpi" key={kpi.label}>
+                <p className="kpi-value">
+                  {kpi.value.replace('+', '')}
+                  {kpi.value.includes('+') && <span>+</span>}
+                </p>
+                <p className="kpi-label">{kpi.label}</p>
+                <p className="kpi-context">{kpi.context}</p>
               </div>
-              
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={downloadResume}
-                className="btn-primary flex items-center space-x-2 mx-auto"
-              >
-                <Download className="w-5 h-5" />
-                <span>{translations.about.downloadButton}</span>
-              </motion.button>
-            </div>
-          </motion.div>
+            ))}
+          </div>
+        </div>
+
+        <div className="operation-notes reveal">
+          <article>
+            <h3>Implantação</h3>
+            <p>
+              Configuro máquinas e parâmetros, instalo certificado digital e faço instalações
+              remotas. Em Suzano/SP, acompanhei a abertura de um cliente grande — 500+ clientes em
+              6 horas — orientando caixas sem experiência no sistema.
+            </p>
+          </article>
+          <article>
+            <h3>Processo e autonomia</h3>
+            <p>
+              Envio arquivos fiscais às contabilidades e treino as lojas para fazerem esse envio
+              sozinhas. Suporte bom é o que diminui o próximo chamado, não o que só apaga incêndio.
+            </p>
+          </article>
+          <article>
+            <h3>Leitura de produto</h3>
+            <p>
+              Cada chamado repetido é um sinal: de treinamento, de processo ou de produto. É dessa
+              leitura — somada ao estágio em produto na Prefeitura e aos requisitos que levantei lá
+              — que nascem os projetos abaixo.
+            </p>
+          </article>
         </div>
       </div>
     </section>
   );
-};
-
-export default About;
+}

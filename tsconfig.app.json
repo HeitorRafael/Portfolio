@@ -23,5 +23,6 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/pages/projects", "src/assets", "src/data/translations.ts", "src/hooks/useAppSettings.ts"]
 }
